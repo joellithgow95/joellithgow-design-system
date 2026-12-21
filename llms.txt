@@ -22,6 +22,12 @@ Install: `npm install joellithgow-design-system`.
 - `joellithgow-design-system/elements/<tag>.js`: one element at a time.
 - `joellithgow-design-system/scheme.js`: `SCHEME_INIT_SCRIPT` (inline it in `<head>` to avoid a flash), `getScheme()`, `setScheme()`.
 
+## Native SwiftUI
+
+- Link the `JRLDesktop` Swift package product. Use `JRLColor` semantic roles rather than hex values.
+- Use `JRLGrid` behind headers, `.jrlPanel()` for an outlined surface and `JRLAction` on a native button. The web equivalent of the grid is `.jrl-grid`.
+- Keep native system fonts and control behavior. Run `npm run sync:swift` after changing tokens and `swift build` on macOS.
+
 ## Machine-readable references
 
 - [custom-elements.json](dist/custom-elements.json): Custom Elements Manifest with every tag, attribute, slot, CSS part, CSS property and event.

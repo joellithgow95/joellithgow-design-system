@@ -46,7 +46,8 @@
     "build:css": "cp src/css/*.css dist/",
     "build:ts": "tsc -p tsconfig.json",
     "build:manifest": "cem analyze --litelement --globs 'src/elements/*.ts' --outdir dist",
-    "check": "npm run build && node scripts/check-contrast.mjs",
+    "check": "npm run build && node scripts/check-contrast.mjs && node scripts/build-swift.mjs",
+    "sync:swift": "npm run build:tokens && node scripts/build-swift.mjs --write",
     "example:dev": "npm run check && npm run dev -w example",
     "example:build": "npm run check && npm run build -w example",
     "prepack": "npm run check"
