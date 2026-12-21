@@ -66,6 +66,28 @@ npm run example:build  # check, then build the example to example/dist
 | `src/scheme.ts` | Light/dark preference helpers and the pre-paint snippet |
 | `example/` | Static showcase site; imports the package by name |
 
+## Use it in SwiftUI
+
+Add this repository as a Swift package and link its `JRLDesktop` product. A local checkout can be added with `.package(path: "../joellithgow-design-system")`.
+
+```swift
+import JRLDesktop
+import SwiftUI
+
+Text("Settings")
+    .font(.title.bold())
+    .padding()
+    .jrlPanel(depth: 3)
+    .background { JRLGrid() }
+
+Button("Continue", action: continueSetup)
+    .buttonStyle(JRLAction())
+```
+
+`JRLColor` resolves the same semantic roles as CSS. Accent fills use `onAccent` text and an outline. Native layouts use system type and a six-point corner radius. The web grid class is `.jrl-grid`.
+
+Run `npm run sync:swift` after changing the token source. `npm run check` checks the generated Swift file on every platform, and `swift build` compiles the library on macOS.
+
 ## Releasing
 
 Releases are automated (`.github/workflows/release.yml`):

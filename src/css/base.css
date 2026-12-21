@@ -220,6 +220,15 @@
     background: var(--jrl-color-accent-3);
   }
 
+  /* A quiet grid behind headings and empty states. */
+  .jrl-grid {
+    --jrl-grid-line: color-mix(in srgb, var(--jrl-color-accent) calc(var(--jrl-pattern-grid-opacity) * 100%), transparent);
+    background-image:
+      linear-gradient(to right, var(--jrl-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--jrl-grid-line) 1px, transparent 1px);
+    background-size: var(--jrl-pattern-grid-step) var(--jrl-pattern-grid-step);
+  }
+
   /* Page container with the standard gutter. */
   .jrl-container {
     width: 100%;
