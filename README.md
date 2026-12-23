@@ -47,6 +47,18 @@ build: { cssTarget: ["chrome123", "firefox120", "safari17.5"] } // Baseline for 
 
 Fonts are left to the consuming site. The tokens name Fraunces (display), IBM Plex Sans (body) and a Monaco stack (mono). `@fontsource-variable/fraunces` and `@fontsource-variable/ibm-plex-sans` load the first two.
 
+### Plain HTML / standalone artifacts (no bundler)
+
+For single-file explainers, reports and local `file://` pages, use the standalone outputs built to `dist/standalone/` and hosted with CORS at `https://ds.joellithgow.com/standalone/`:
+
+```html
+<script src="https://ds.joellithgow.com/standalone/scheme-init.js"></script>
+<link rel="stylesheet" href="https://ds.joellithgow.com/standalone/jrl-artifact.css" />
+<script type="module" src="https://ds.joellithgow.com/standalone/jrl-elements.js"></script>
+```
+
+For 100% offline `file://` artifacts, inline `dist/standalone/jrl-artifact.css` and `dist/standalone/scheme-init.js` directly into `<head>`.
+
 ## Develop
 
 ```bash

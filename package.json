@@ -25,6 +25,8 @@
     "./index.css": "./dist/index.css",
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",
+    "./artifact.css": "./dist/artifact.css",
+    "./standalone/*": "./dist/standalone/*",
     "./tokens.json": "./dist/tokens.json",
     "./custom-elements.json": "./dist/custom-elements.json",
     "./package.json": "./package.json",
@@ -41,11 +43,12 @@
     "example"
   ],
   "scripts": {
-    "build": "npm run build:tokens && npm run build:css && npm run build:ts && npm run build:manifest",
+    "build": "npm run build:tokens && npm run build:css && npm run build:ts && npm run build:manifest && npm run build:standalone",
     "build:tokens": "node scripts/build-tokens.mjs",
     "build:css": "cp src/css/*.css dist/",
     "build:ts": "tsc -p tsconfig.json",
     "build:manifest": "cem analyze --litelement --globs 'src/elements/*.ts' --outdir dist",
+    "build:standalone": "node scripts/build-standalone.mjs",
     "check": "npm run build && node scripts/check-contrast.mjs && node scripts/build-swift.mjs",
     "sync:swift": "npm run build:tokens && node scripts/build-swift.mjs --write",
     "example:dev": "npm run check && npm run dev -w example",

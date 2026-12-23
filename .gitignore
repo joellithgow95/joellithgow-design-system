@@ -1,6 +1,7 @@
 node_modules/
 dist/
 example/dist/
+example/public/standalone/
 .DS_Store
 
 .build/

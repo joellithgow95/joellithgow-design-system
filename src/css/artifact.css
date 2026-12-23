@@ -1,0 +1,308 @@
+/*
+  artifact.css: editorial and interactive-explainer patterns built on tokens.css
+  and base.css. Pure CSS, no JavaScript required, automatic light/dark via
+  --jrl-* semantic tokens.
+
+  Sits in @layer jrl.artifact so any unlayered page CSS overrides it cleanly.
+*/
+
+@layer jrl.tokens, jrl.reset, jrl.base, jrl.artifact;
+
+@layer jrl.artifact {
+  /* Reading column and breakout width for diagrams, tables and interactive plates. */
+  .jrl-prose {
+    max-width: 66ch;
+    margin-inline: auto;
+  }
+
+  .jrl-wide {
+    max-width: var(--jrl-content-wide);
+    margin-inline: auto;
+  }
+
+  .jrl-eyebrow {
+    font-family: var(--jrl-font-mono);
+    font-size: var(--jrl-text-xs);
+    letter-spacing: var(--jrl-tracking-wide);
+    text-transform: uppercase;
+    color: var(--jrl-color-text-muted);
+    margin-bottom: var(--jrl-space-sm);
+  }
+
+  .jrl-lede {
+    font-size: var(--jrl-text-xl);
+    line-height: var(--jrl-leading-relaxed);
+    color: var(--jrl-color-text-muted);
+    margin-block: var(--jrl-space-md) var(--jrl-space-xl);
+  }
+
+  .jrl-prose > * + * {
+    margin-top: var(--jrl-space-md);
+  }
+
+  .jrl-prose h2 {
+    margin-top: var(--jrl-space-3xl);
+    scroll-margin-top: var(--jrl-space-xl);
+  }
+
+  .jrl-prose h3 {
+    margin-top: var(--jrl-space-xl);
+  }
+
+  .jrl-prose ul,
+  .jrl-prose ol {
+    padding-left: var(--jrl-space-lg);
+  }
+
+  .jrl-prose li + li {
+    margin-top: var(--jrl-space-xs);
+  }
+
+  .jrl-prose :not(pre) > code {
+    padding: 0.08em 0.32em;
+    border: var(--jrl-border-thin) solid var(--jrl-color-border-subtle);
+    border-radius: var(--jrl-radius-ui);
+    background: var(--jrl-color-surface);
+  }
+
+  .jrl-prose pre,
+  .jrl-drawer pre {
+    padding: var(--jrl-space-md);
+    border: var(--jrl-border-base) solid var(--jrl-color-border);
+    border-radius: var(--jrl-radius-ui);
+    background: var(--jrl-color-surface);
+    font-size: var(--jrl-text-sm);
+    line-height: var(--jrl-leading-normal);
+    overflow-x: auto;
+  }
+
+  /* Compact mono navigation rail for long explainers. */
+  .jrl-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jrl-space-sm) var(--jrl-space-lg);
+    padding-block: var(--jrl-space-md);
+    margin-block: var(--jrl-space-lg);
+    border-top: var(--jrl-border-base) solid var(--jrl-color-border-subtle);
+    border-bottom: var(--jrl-border-base) solid var(--jrl-color-border-subtle);
+    list-style: none;
+    font-family: var(--jrl-font-mono);
+    font-size: var(--jrl-text-xs);
+  }
+
+  .jrl-toc a {
+    color: var(--jrl-color-text-muted);
+    text-decoration: none;
+  }
+
+  .jrl-toc a:hover {
+    color: var(--jrl-color-accent-text);
+    text-decoration: underline;
+  }
+
+  /* Colour/state legend. */
+  .jrl-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jrl-space-sm) var(--jrl-space-lg);
+    padding: 0;
+    list-style: none;
+    font-size: var(--jrl-text-sm);
+    color: var(--jrl-color-text-muted);
+  }
+
+  .jrl-key li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--jrl-space-sm);
+  }
+
+  .jrl-swatch {
+    display: inline-block;
+    width: 1.25rem;
+    height: 0.45rem;
+    border: var(--jrl-border-thin) solid var(--jrl-color-border);
+    background: var(--jrl-color-accent);
+  }
+
+  .jrl-swatch--accent-2 {
+    background: var(--jrl-color-accent-2);
+  }
+
+  .jrl-swatch--accent-3 {
+    background: var(--jrl-color-accent-3);
+  }
+
+  .jrl-swatch--danger {
+    background: var(--jrl-color-danger);
+  }
+
+  .jrl-swatch--border {
+    background: var(--jrl-color-border);
+  }
+
+  /* Takeaway / callout slab: outlined surface with a thick accent stripe. */
+  .jrl-callout {
+    padding: var(--jrl-space-lg);
+    border: var(--jrl-border-base) solid var(--jrl-color-border);
+    border-left: 6px solid var(--jrl-color-accent);
+    border-radius: var(--jrl-radius-ui);
+    background: var(--jrl-color-surface);
+    box-shadow: var(--jrl-shadow-sm);
+  }
+
+  .jrl-callout--accent-2 {
+    border-left-color: var(--jrl-color-accent-2);
+  }
+
+  .jrl-callout--accent-3 {
+    border-left-color: var(--jrl-color-accent-3);
+  }
+
+  .jrl-callout--danger {
+    border-left-color: var(--jrl-color-danger);
+  }
+
+  .jrl-callout > * + * {
+    margin-top: var(--jrl-space-sm);
+  }
+
+  .jrl-callout__label {
+    font-family: var(--jrl-font-mono);
+    font-size: var(--jrl-text-xs);
+    font-weight: var(--jrl-font-weight-semibold);
+    letter-spacing: var(--jrl-tracking-wide);
+    text-transform: uppercase;
+    color: var(--jrl-color-text-muted);
+  }
+
+  /* Framed figure ("plate") for diagrams and interactive controls. */
+  figure.jrl-figure {
+    margin-block: var(--jrl-space-xl);
+  }
+
+  .jrl-plate {
+    padding: var(--jrl-space-lg);
+    border: var(--jrl-border-thick) solid var(--jrl-color-border);
+    border-radius: var(--jrl-radius-ui);
+    background: var(--jrl-color-surface);
+    box-shadow: var(--jrl-shadow-md);
+  }
+
+  figure.jrl-figure figcaption {
+    margin-top: var(--jrl-space-sm);
+    font-size: var(--jrl-text-sm);
+    color: var(--jrl-color-text-muted);
+  }
+
+  /* Comparison table. */
+  .jrl-table-wrap {
+    overflow-x: auto;
+    border: var(--jrl-border-base) solid var(--jrl-color-border);
+    background: var(--jrl-color-surface);
+    box-shadow: var(--jrl-shadow-sm);
+  }
+
+  .jrl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--jrl-text-sm);
+  }
+
+  .jrl-table th,
+  .jrl-table td {
+    padding: var(--jrl-space-sm) var(--jrl-space-md);
+    border-bottom: var(--jrl-border-thin) solid var(--jrl-color-border-subtle);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .jrl-table thead th {
+    font-family: var(--jrl-font-mono);
+    font-size: var(--jrl-text-xs);
+    font-weight: var(--jrl-font-weight-semibold);
+    letter-spacing: var(--jrl-tracking-wide);
+    text-transform: uppercase;
+    color: var(--jrl-color-text-muted);
+    background: var(--jrl-color-bg);
+    border-bottom: var(--jrl-border-base) solid var(--jrl-color-border);
+  }
+
+  .jrl-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  /* Accessible detail drawer (<details class="jrl-drawer">). */
+  .jrl-drawer {
+    border: var(--jrl-border-base) solid var(--jrl-color-border);
+    border-radius: var(--jrl-radius-ui);
+    background: var(--jrl-color-surface);
+    box-shadow: var(--jrl-shadow-sm);
+  }
+
+  .jrl-drawer + .jrl-drawer {
+    margin-top: var(--jrl-space-md);
+  }
+
+  .jrl-drawer > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--jrl-space-md);
+    padding: var(--jrl-space-md) var(--jrl-space-lg);
+    font-weight: var(--jrl-font-weight-semibold);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .jrl-drawer > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .jrl-drawer > summary::after {
+    content: "+";
+    font-family: var(--jrl-font-mono);
+    font-size: var(--jrl-text-lg);
+    line-height: 1;
+    color: var(--jrl-color-text-muted);
+  }
+
+  .jrl-drawer[open] > summary {
+    border-bottom: var(--jrl-border-base) solid var(--jrl-color-border);
+  }
+
+  .jrl-drawer[open] > summary::after {
+    content: "−";
+  }
+
+  .jrl-drawer__body {
+    padding: var(--jrl-space-md) var(--jrl-space-lg);
+    font-size: var(--jrl-text-sm);
+  }
+
+  .jrl-drawer__body > * + * {
+    margin-top: var(--jrl-space-sm);
+  }
+
+  .jrl-drawer__body ul {
+    padding-left: var(--jrl-space-lg);
+  }
+
+  .jrl-drawer__body li + li {
+    margin-top: var(--jrl-space-xs);
+  }
+
+  /* Compact and toggle button modifiers for interactive controls. */
+  .jrl-button--sm {
+    padding: var(--jrl-space-xs) var(--jrl-space-md);
+    font-size: var(--jrl-text-sm);
+  }
+
+  .jrl-button--secondary[aria-pressed="true"],
+  .jrl-button--ghost[aria-pressed="true"] {
+    background: var(--jrl-color-accent-2);
+    color: var(--jrl-color-on-accent);
+    border-color: var(--jrl-color-border);
+    box-shadow: var(--jrl-shadow-sm);
+  }
+}

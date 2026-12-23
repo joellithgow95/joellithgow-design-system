@@ -96,6 +96,26 @@
       </section>
 
       <section>
+        <h2>Artifact &amp; explainer patterns</h2>
+        <p class="note">
+          CSS-only editorial primitives in <code>artifact.css</code> (and bundled at
+          <code>/standalone/jrl-artifact.css</code> + <code>/standalone/jrl-elements.js</code> for plain HTML pages).
+        </p>
+        <div class="jrl-callout jrl-callout--accent-2">
+          <p class="jrl-callout__label">Takeaway</p>
+          <p>Standalone HTML explainers and reports can link <code>https://ds.joellithgow.com/standalone/jrl-artifact.css</code> (or inline it for offline <code>file://</code> use) and get light/dark tokens, callouts, plates, tables and drawers with zero build step.</p>
+        </div>
+        <details class="jrl-drawer" style="margin-top: var(--jrl-space-lg)">
+          <summary>Standalone HTML snippet (zero bundler)</summary>
+          <div class="jrl-drawer__body">
+            <pre>&lt;script src="https://ds.joellithgow.com/standalone/scheme-init.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://ds.joellithgow.com/standalone/jrl-artifact.css" /&gt;
+&lt;script type="module" src="https://ds.joellithgow.com/standalone/jrl-elements.js"&gt;&lt;/script&gt;</pre>
+          </div>
+        </details>
+      </section>
+
+      <section>
         <h2>Web components</h2>
         <div class="grid">
           <jrl-panel heading="jrl-panel">
