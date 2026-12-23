@@ -2,6 +2,7 @@
 import "@fontsource-variable/fraunces";
 import "@fontsource-variable/ibm-plex-sans";
 import "joellithgow-design-system/index.css";
+import "joellithgow-design-system/artifact.css";
 import "joellithgow-design-system";
 import contrast from "joellithgow-design-system/contrast.json";
 import tokens from "joellithgow-design-system/tokens.resolved.json";
